@@ -1,4 +1,3 @@
-
 const music = document.getElementById("bgMusic");
 
 const openButton = document.querySelector(
@@ -7,17 +6,17 @@ const openButton = document.querySelector(
 
 let musicStarted = false;
 
-openButton.addEventListener("click", async () => {
-
+openButton.addEventListener("click", function () {
     if (musicStarted) return;
 
     music.volume = 0.4;
 
-    try {
-        await music.play();
-        musicStarted = true;
-    } catch (error) {
-        console.log("Musik gagal diputar:", error);
-    }
-
+    music.play()
+        .then(() => {
+            musicStarted = true;
+            console.log("Musik berhasil diputar!");
+        })
+        .catch((error) => {
+            console.error("Musik gagal:", error);
+        });
 });
